@@ -1,0 +1,23 @@
+# 專案自己的原生虛擬環境,跟容器裡裝的套件無關,不用傳進 build context
+market_intel/.venv
+
+# 資料庫、log、產出檔案——這些要靠 docker-compose 的 volume 掛進容器,
+# 不是打包進 image 裡的東西(打包進去的話,image 裡的資料庫就是 build
+# 當下的舊快照,volume 掛上去才會用到真正最新的資料庫)
+market_intel/data/*.db
+market_intel/data/logs/
+market_intel/data/digests/
+market_intel/data/analyses/
+
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.DS_Store
+
+.git
+.gitignore
+
+# 跟這個 Docker 化的目標(market_intel)無關的其他專案內容
+yahoo_finance_crawler/
+tests/
+*.docx

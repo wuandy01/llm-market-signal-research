@@ -1,0 +1,24 @@
+services:
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama_models:/root/.ollama
+    ports:
+      # 對外開 11435 而不是 11434,是為了避免跟你 Mac 上原生的 Ollama App
+      # (它也佔用 11434)衝突——兩套可以同時開著,不用手動關掉原生那套。
+      - "11435:11434"
+
+  app:
+    build: .
+    depends_on:
+      - ollama
+    environment:
+      # 用 docker-compose 內建的服務名稱當網域名稱,容器之間互通不用
+      # host.docker.internal 那套,對照 config.py 改成讀環境變數的那行。
+      - OLLAMA_HOST=http://ollama:11434
+    volumes:
+      # 資料庫、digests、logs 都要留在這裡,不然容器一關就砍掉重練
+      - ./market_intel/data:/app/market_intel/data
+
+volumes:
+  ollama_models:

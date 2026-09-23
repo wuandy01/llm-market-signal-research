@@ -1,0 +1,60 @@
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# --- macOS ---
+.DS_Store
+
+# --- 機密 ---
+.env
+*.key
+secrets.toml
+
+# --- 本機工具設定 ---
+.claude/
+.vscode/
+
+# --- 個人文件 ---
+# 學校提案書含個人資料,研究設計已整理進 README 與 specs/signals.md
+*.docx
+
+# ============================================================
+# 著作權保護:不得提交任何爬取的新聞原文或其衍生文字
+# ============================================================
+# documents.content 與 article_summaries.content 存的是經濟日報 / Yahoo /
+# 富途的文章全文,有著作權;LLM 產生的摘要屬於衍生內容,同樣有風險。
+# public repo 只提交「數值訊號」(日期、情緒分數、信心度),不提交文字。
+#
+# 匯出方式見 scripts/export_signals.py
+
+# 資料庫(含文章全文)
+*.db
+*.sqlite
+*.sqlite3
+market_intel/data/market_intel.db
+
+# LLM 分析與摘要輸出(衍生自受著作權保護的原文)
+market_intel/data/analyses/
+market_intel/data/digests/
+market_intel/data/logs/
+market_intel/data/*.md
+
+# 一般資料檔
+data/*.csv
+market_intel/data/*.csv
+market_intel/data/*.json
+market_intel/data/*.jsonl
+
+# 測試 fixtures 是從新聞網站擷取的完整頁面(含文章全文),同樣不得公開散布。
+# 本機保留即可,測試仍可正常執行;待改寫成合成 HTML 後再解除排除。
+market_intel/tests/fixtures/
+
+# ============================================================
+# 例外:可安全提交的數值訊號
+# ============================================================
+# 只有日期與數值,沒有任何文字內容,可重現 IC 與回測分析
+!exports/
+!exports/*.csv
